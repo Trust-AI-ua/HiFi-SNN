@@ -2,12 +2,11 @@
 """Manuscript figures from the exported figure data (no other inputs, no new analysis).
 
 Reads only the four CSVs in results/journal_r2/figure_data/ (factorial_effects, chain_stages, matched_far,
-fiveseed_frontier). They were exported from stored results at dae4ab62 by the figure-data export (export_script.py,
-kept with its README and provenance_files.csv in the export folder outside the repository) and are copied here
-unchanged. The arithmetic is limited to what each figure displays: five-seed means (and SDs across seeds for the
-frontier), means over the 20 benchmark-seed cells and the count of cells with Tree-to-Spike ahead (matched FAR). Each
-displayed value is compared with the manuscript value it must reproduce; the comparison is written to
-figure_values.csv and the script stops if any value differs after rounding.
+fiveseed_frontier), written from stored results by scripts/export_script.py (first exported at dae4ab62; sources
+and their commits in provenance_files.csv). The arithmetic is limited to what each figure displays: five-seed
+means (and SDs across seeds for the frontier), means over the 20 benchmark-seed cells and the count of cells with
+Tree-to-Spike ahead (matched FAR). Each displayed value is compared with the manuscript value it must reproduce; the
+comparison is written to figure_values.csv and the script stops if any value differs after rounding.
 
     .venv/bin/python -I scripts/make_figures.py
 Output: results/journal_r2/figure_data/images/{factorial,chain_stages,matched_far,frontier}.pdf (vector, Type 42
