@@ -7,11 +7,11 @@
 ![PyTorch 2.12](https://img.shields.io/badge/PyTorch-2.12-orange.svg)
 
 This repository holds the code, configurations, run records and analysis behind the
-Tree-to-Spike journal manuscript (IEEE Transactions on Neural Networks and Learning Systems,
-revision 1). Every number the manuscript reports is regenerated from the committed run records
+Tree-to-Spike journal manuscript (Engineering Applications of Artificial Intelligence, EAAI).
+Every number the manuscript reports is regenerated from the committed run records
 by [`scripts/make_numbers.py`](scripts/make_numbers.py), and each one is listed with its source
 file in [`results/tables/numbers_provenance.json`](results/tables/numbers_provenance.json).
-The state that produced the manuscript's numbers is the annotated tag `tnnls-journal-r1`.
+Every record behind the manuscript's numbers is in the annotated tag `eaai-submission-v2`.
 
 <p align="center">
   <img src="docs/img/tree-to-spike.png" alt="Tree-to-Spike: a cost-sensitive XGBoost teacher supplies split thresholds and feature importances to a fixed spike encoder and soft labels to a compact LIF student; at deployment only the encoder and the int8 student run, with an optional early exit." width="760">
@@ -126,8 +126,8 @@ tests/          unit tests
 Tested with Python 3.12.3, PyTorch 2.12.0 (CUDA 13.0) and XGBoost 3.2.0 on an NVIDIA H200.
 
 ```bash
-git clone https://github.com/Trust-AI-ua/HiFi-SNN.git
-cd HiFi-SNN
+git clone <repository-url> Tree-to-Spike
+cd Tree-to-Spike
 python3.12 -m venv .venv && source .venv/bin/activate
 # PyTorch first, for your CUDA or CPU (see pytorch.org):
 pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/cu130
