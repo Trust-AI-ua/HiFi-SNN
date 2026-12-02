@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Attribution / component-isolation ladder for the TNNLS revision.
+"""Attribution / component-isolation ladder for the journal revision.
 
 Answers reviewer concerns 1 (causal contribution of the tree-guided encoder),
 8 (ablation combines multiple mechanisms), 10 (class-weighted student control)

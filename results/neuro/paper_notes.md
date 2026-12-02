@@ -94,7 +94,7 @@
   traffic both set latency.
 - **Step 5 sentence:** "Training-seed and data-sampling variation contribute comparably (SD 2.9 to
   3.4 macro-F1 points each), and rerunning the seed-42 configuration reproduces the stored result
-  exactly." (TNNLS R2 #6.)
+  exactly." (R2 #6.)
 - **Framing (PI, 2026-11-18).** Vanilla's fixed-point collapse is one dataset (Edge-IIoTset) and is a
   supporting, worst-case-robustness result, not a general property. Wording: "In the fixed-point
   neuromorphic chain, Tree-to-Spike moves by at most 0.23 macro-F1 points on all four benchmarks,

@@ -17,7 +17,7 @@ Each writes `results/.../seed_<S>/results.json` and skips cells that exist.
 | [`run_dnn_tq.py`](run_dnn_tq.py) | E1: matched-information dense twin (pre-registered 2026-09-24). |
 | [`run_encoder_variant.py`](run_encoder_variant.py) | Run ONE encoder-ablation cell (dataset, arm, seed), so the arms can run in a worker pool instead of encoder_ablation.py's sequential in-process loop. |
 | [`run_m8_arm.py`](run_m8_arm.py) | M8 control arm: raw-feature latency encoding into the Tree-to-Spike student. |
-| [`run_ladder.py`](run_ladder.py) | Attribution / component-isolation ladder for the TNNLS revision. |
+| [`run_ladder.py`](run_ladder.py) | Attribution / component-isolation ladder for the journal revision. |
 | [`val_curves.py`](val_curves.py) | Per-epoch validation macro-F1 curves for DNN-Tree / Tree-to-Spike (diagnostic). |
 | [`partB_b6_block.py`](partB_b6_block.py) | B6 CICIoT2023 block (amendment A1): one run per (arm, seed), 20 epochs, validation selection. |
 | [`partB_b3_ple.py`](partB_b3_ple.py) | B3: target-aware piecewise-linear encoding with a dense MLP (pre-registered, Part B). |

@@ -14,5 +14,5 @@ Kept for provenance. Do not cite any number in this directory.
 | `new_run_results_2026-08-12/` | The 12 August reporting snapshot: sensitivity analysis, crossed 2x2, loss ablations and a non-inferiority bootstrap (each with a pre-repair Edge-IIoTset quarter; the bootstrap shows Edge-IIoTset at -1.09 where the repaired runs give +3.34), plus pre-repair deployment, early-exit and summary tables and figures. Nothing in the current pipeline reads it | `results/tables/numbers.tex` and the current generators |
 | `energy_memory_model.md` | Output of `scripts/energy_memory_model.py`, whose prose conclusions are hard-coded and predate the leakage repair, the input-layer accounting and the Vanilla SNN double-count correction | `scripts/deployment_energy2.py --iot` |
 
-Moved here 2026-09-23 at the submission-number freeze (tag `tnnls-submission`). The five
+Moved here 2026-09-23 at the submission-number freeze (tag `journal-submission`). The five
 `.tex` files above had never been committed: a blanket `*.tex` ignore rule hid them.

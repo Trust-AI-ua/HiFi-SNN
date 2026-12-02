@@ -137,4 +137,4 @@ reproduce the published values before drawing (the checks are listed in
 [`Figures/README.md`](../Figures/README.md)).
 
 On the committed records, `make_numbers.py` reproduces all 1,205 values of the tag
-`tnnls-journal-r1` exactly.
+`journal-r1` exactly.
