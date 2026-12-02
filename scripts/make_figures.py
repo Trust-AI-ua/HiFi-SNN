@@ -36,7 +36,11 @@ plt.rcParams.update({
     "mathtext.fontset": "stix", "font.size": 8, "axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8,
     "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
-    "axes.edgecolor": "#333333", "savefig.bbox": "tight", "savefig.pad_inches": 0.02})
+    "axes.edgecolor": "#333333", "savefig.bbox": "standard"})
+# Elsevier final sizes (artwork guidelines): single column 90 mm, 1.5 column 140 mm, full width 190 mm. Each figure is
+# drawn at its final width with 8-9 pt text, and saved without a tight bounding box so the page is exactly that size.
+MM = 1 / 25.4
+W_SINGLE, W_ONEHALF, W_FULL = 90 * MM, 140 * MM, 190 * MM
 VALUES = []
 
 
@@ -63,7 +67,7 @@ def factorial():
     rows = [("encoder", "Encoder (tree vs raw)"), ("distillation_ranking", "Distillation (on vs off)"),
             ("window", "Window ($T$ = 25 vs $T$ = 20)"), ("encoder_x_window", "Encoder × window")]
     want = {"Edge-IIoTset": ["+6.92", "+1.13", "+1.59", "-1.46"], "CICIoMT2024": ["+14.89", "+0.94", "+1.25", "+2.21"]}
-    fig, axes = plt.subplots(1, 2, figsize=(5.2, 2.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(W_ONEHALF, 62 * MM), sharey=True)
     y = np.arange(len(rows))[::-1]
     for ax, b in zip(axes, want):
         g = fe[fe.benchmark == b].set_index("factor")
@@ -103,7 +107,7 @@ def chain_stages():
     col = {"Tree-to-Spike": C_T2S, "Vanilla SNN": C_VAN}
     mk = {"Tree-to-Spike": "o", "Vanilla SNN": "s"}
     labels = ["Float\n(GPU)", "Projected", "Integer", "Lava"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(5.2, 2.6), gridspec_kw=dict(width_ratios=[1.05, 1]))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(W_ONEHALF, 72 * MM), gridspec_kw=dict(width_ratios=[1.05, 1]))
     jit = dict(zip((42, 43, 44, 45, 46), (-0.10, -0.05, 0.0, 0.05, 0.10)))
     for det in ("Tree-to-Spike", "Vanilla SNN"):
         means = []
@@ -148,7 +152,7 @@ def chain_stages():
          Line2D([], [], color=C_VAN, marker="s", ms=4, lw=1.3, label="Vanilla SNN"),
          Line2D([], [], ls="none", marker="o", ms=6, mfc="white", mec="#333333", label="Float, seed 42"),
          Line2D([], [], ls="none", marker="o", ms=3.8, mfc="#333333", mec="#333333", label="Simulated, seed 42")]
-    fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.03),
+    fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0),
                handletextpad=0.4, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0, 1, 0.92), w_pad=1.5)
     save(fig, "chain_stages")
@@ -161,7 +165,7 @@ def matched_far():
     want = {"GBDT 128KiB": ["89.02", "89.28", "88.79", "88.07", "87.46"],
             "Tree-to-Spike": ["82.78", "84.71", "85.46", "85.40", "85.29"]}
     wantk = [1, 0, 0, 0, 2]
-    fig, ax = plt.subplots(figsize=(4.3, 2.6))
+    fig, ax = plt.subplots(figsize=(W_SINGLE, 62 * MM))
     m = {d: [] for d in want}
     ahead = []
     for i, t in enumerate(targets):
@@ -218,7 +222,7 @@ def frontier():
                  ("Edge-IIoTset", "Tree-to-Spike variant: T2S, T = 80"): (None, "85.82"),
                  ("CICIoMT2024", "Tree-to-Spike variant: T2S, T = 80"): (None, "94.35")}
     MK = {"window": "o", "pruning": "v", "channel budget": "s", "uniform": "D"}
-    fig, axes = plt.subplots(2, 2, figsize=(5.5, 4.2))
+    fig, axes = plt.subplots(2, 2, figsize=(W_FULL, 140 * MM))
     for ax, bm in zip(axes.flat, order):
         d = ff[ff.benchmark == bm]
         # the seed-42 frontier set: the 28 variants plus the seed-42 production, early-exit and Vanilla runs
@@ -293,16 +297,16 @@ def frontier():
     h = [Line2D([], [], ls="none", marker="o", ms=4.5, mfc=C_T2S, mec="white", label="Tree-to-Spike, production (T20)"),
          Line2D([], [], ls="none", marker="p", ms=5.5, mfc=C_T2S, mec="white", label="Tree-to-Spike, early exit"),
          Line2D([], [], ls="none", marker="X", ms=5.5, mfc=C_VAN, mec="white", label="Vanilla SNN"),
-         Line2D([], [], ls="none", marker="o", ms=4, mfc=GRAY, mec="white", label="Window ($T$ labelled)"),
+         Line2D([], [], ls="none", marker="o", ms=4, mfc=GRAY, mec="white", label="Window ($T$ labeled)"),
          Line2D([], [], ls="none", marker="v", ms=4, mfc=GRAY, mec="white", label="Pruning ($q$ = 0.40)"),
          Line2D([], [], ls="none", marker="s", ms=4, mfc=GRAY, mec="white", label="Channel budget"),
          Line2D([], [], ls="none", marker="D", ms=3.5, mfc=GRAY, mec="white", label="Uniform allocation"),
          Line2D([], [], color=C_T2S, marker="o", ms=4.5, mfc="white", mec=C_T2S, lw=0.8, label="Five-seed mean ± SD"),
          Line2D([], [], color=MUTED, lw=0.7, label="Pareto front (seed 42)"),
          Patch(facecolor=SHADE, edgecolor="none", label="Beats Vanilla (seed 42)")]
-    fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.005),
+    fig.legend(handles=h, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 0.0),
                handletextpad=0.3, columnspacing=0.9, labelspacing=0.3)
-    fig.tight_layout(rect=(0, 0.17, 1, 1), h_pad=0.9, w_pad=0.9)
+    fig.tight_layout(rect=(0, 0.09, 1, 1), h_pad=0.9, w_pad=0.9)
     save(fig, "frontier")
 
 

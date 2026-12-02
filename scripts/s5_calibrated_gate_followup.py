@@ -162,7 +162,9 @@ def main():
     cr = pd.concat([cr_old.assign(gate="uncalibrated"), cr_new.assign(gate="temperature-scaled")])
     cr.to_csv(D / "crossover.csv", index=False)
 
-    # figure: the stored style and size; output folder and y-axis upper limit changed
+    # figure: the stored style; output folder and y-axis upper limit changed, and the width set to Elsevier's single
+    # column (90 mm) in place of the stored IEEE column (3.5 in); the axis block and text sizes are unchanged
+    PM.COL_W = 90 / 25.4
     Mf = {k: float(v) for k, v in M_new.items() if k.startswith("JNBand")}
     top = max(Mf.values())
     memory_band(Mf, D / "memory_band_sensitivity.pdf", ytop=1.6 if top > 1.5 else 1.5)
