@@ -144,15 +144,17 @@ def chain_stages():
     b.set_yticks(yb); b.set_yticklabels(order)
     b.set_ylim(-0.6, len(order) - 0.4)
     b.tick_params(axis="y", length=0)
+    b.set_xlim(left=58)
     b.set_xlabel("Macro-F1 (%)")
     grid(b, "x")
+    b.legend(handles=[Line2D([], [], ls="none", marker="o", ms=6, mfc="white", mec="#333333", label="Float, seed 42"),
+                      Line2D([], [], ls="none", marker="o", ms=3.8, mfc="#333333", mec="#333333", label="Simulated, seed 42")],
+             loc="center left", bbox_to_anchor=(0.0, 0.6), frameon=False, handletextpad=0.3, labelspacing=0.3, fontsize=8)
     for ax, lab in ((a, "(a)"), (b, "(b)")):
         ax.text(-0.02, 1.03, lab, transform=ax.transAxes, fontsize=9, fontweight="bold", ha="right", va="bottom")
     h = [Line2D([], [], color=C_T2S, marker="o", ms=4, lw=1.3, label="Tree-to-Spike"),
-         Line2D([], [], color=C_VAN, marker="s", ms=4, lw=1.3, label="Vanilla SNN"),
-         Line2D([], [], ls="none", marker="o", ms=6, mfc="white", mec="#333333", label="Float, seed 42"),
-         Line2D([], [], ls="none", marker="o", ms=3.8, mfc="#333333", mec="#333333", label="Simulated, seed 42")]
-    fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0),
+         Line2D([], [], color=C_VAN, marker="s", ms=4, lw=1.3, label="Vanilla SNN")]
+    fig.legend(handles=h, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0),
                handletextpad=0.4, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0, 1, 0.92), w_pad=1.5)
     save(fig, "chain_stages")
@@ -192,7 +194,7 @@ def matched_far():
     ax.text(0.99, 0.03, "k/20: benchmark-seed cells with Tree-to-Spike ahead", transform=ax.transAxes, ha="right",
             va="bottom", fontsize=8, color=MUTED)
     grid(ax)
-    ax.legend(frameon=False, loc="center", ncol=2, bbox_to_anchor=(0.55, 0.62), columnspacing=1.5)
+    ax.legend(frameon=False, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 1.0), columnspacing=1.5, borderaxespad=0.2)
     fig.tight_layout()
     save(fig, "matched_far")
 
@@ -252,9 +254,11 @@ def frontier():
         for r in s42[s42.n_seeds_available == 1].itertuples():
             ax.scatter(r.energy_nJ, r.macro_f1, marker=MK[r.frontier_variant_type], s=14, facecolor=GRAY, edgecolor="white", lw=0.4, zorder=3)
             if r.frontier_variant_type == "window":
-                left = bm == "CICIoMT2024" and r.window_T == 10
-                ax.annotate(f"T{r.window_T}", (r.energy_nJ, r.macro_f1), xytext=(-3 if left else 3, 2.5), textcoords="offset points",
-                            ha="right" if left else "left", va="bottom", fontsize=8, color=MUTED, zorder=6)
+                # label offset (points) and alignment; two labels moved off neighboring markers
+                dx, dy, ha, va = {("CICIoMT2024", 10): (-3, 2.5, "right", "bottom"),
+                                  ("CICIoT2023", 10): (-4, 0, "right", "center")}.get((bm, r.window_T), (3, 2.5, "left", "bottom"))
+                ax.annotate(f"T{r.window_T}", (r.energy_nJ, r.macro_f1), xytext=(dx, dy), textcoords="offset points",
+                            ha=ha, va=va, fontsize=8, color=MUTED, zorder=6)
             if (bm, r.detector_variant) in text_vals:
                 e_, f_ = text_vals[(bm, r.detector_variant)]
                 if e_:
@@ -263,7 +267,7 @@ def frontier():
         p = s42[s42.detector_variant == "Tree-to-Spike, production"].iloc[0]
         ex = s42[s42.detector_variant == "Tree-to-Spike, early exit"].iloc[0]
         ax.scatter(p.energy_nJ, p.macro_f1, marker="o", s=30, facecolor=C_T2S, edgecolor="white", lw=0.6, zorder=4)
-        ha, dx, dy = ("center", 0, 4) if bm == "CICIoMT2024" else ("left", 3, 2.5)
+        ha, dx, dy = ("center", 0, 4) if bm in ("CICIoMT2024", "Edge-IIoTset") else ("left", 3, 2.5)
         ax.annotate("T20", (p.energy_nJ, p.macro_f1), xytext=(dx, dy), textcoords="offset points", ha=ha, va="bottom",
                     fontsize=8, color=MUTED, zorder=6)
         if ex.exit_admitted_by_validation == "yes":
@@ -301,7 +305,7 @@ def frontier():
          Line2D([], [], ls="none", marker="v", ms=4, mfc=GRAY, mec="white", label="Pruning ($q$ = 0.40)"),
          Line2D([], [], ls="none", marker="s", ms=4, mfc=GRAY, mec="white", label="Channel budget"),
          Line2D([], [], ls="none", marker="D", ms=3.5, mfc=GRAY, mec="white", label="Uniform allocation"),
-         Line2D([], [], color=C_T2S, marker="o", ms=4.5, mfc="white", mec=C_T2S, lw=0.8, label="Five-seed mean ± SD"),
+         Line2D([], [], color=MUTED, marker="o", ms=4.5, mfc="white", mec=MUTED, lw=0.8, label="Hollow: five-seed mean ± SD"),
          Line2D([], [], color=MUTED, lw=0.7, label="Pareto front (seed 42)"),
          Patch(facecolor=SHADE, edgecolor="none", label="Beats Vanilla (seed 42)")]
     fig.legend(handles=h, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 0.0),

@@ -108,14 +108,17 @@ def crossover(meas):
 
 
 def memory_band(M, out, ytop):
-    """scripts/make_precision_memory_figures.py:memory_band, line for line, with its helpers and constants; only the
-    output path and the y-axis upper limit (ytop) are parameters."""
+    """scripts/make_precision_memory_figures.py:memory_band, line for line, with its helpers and constants, except the
+    two series colors; the output path and the y-axis upper limit (ytop) are parameters."""
     words = ("Five", "Ten", "Twenty", "Fifty", "Hundred")
     sram = [5, 10, 20, 50, 100]
-    series = [("Cold/deployed", "DepCold", PM.BLUE75, "o", True, "-"),
-              ("Reuse/deployed", "DepReuse", PM.ORANGE80, "s", True, "-"),
-              ("Cold/full", "FullCold", PM.BLUE75, "o", False, (0, (3, 3))),
-              ("Reuse/full", "FullReuse", PM.ORANGE80, "s", False, (0, (3, 3)))]
+    # colors: dark gray (cold) and purple (reuse-aware), kept apart from the blue and orange that mean Tree-to-Spike and
+    # Vanilla SNN in the main figures; checked for colorblind separation (deutan dE 11.3, tritan 9.0, normal 16.9)
+    COLD, REUSE = "#4D4D4D", "#7B3294"
+    series = [("Cold/deployed", "DepCold", COLD, "o", True, "-"),
+              ("Reuse/deployed", "DepReuse", REUSE, "s", True, "-"),
+              ("Cold/full", "FullCold", COLD, "o", False, (0, (3, 3))),
+              ("Reuse/full", "FullReuse", REUSE, "s", False, (0, (3, 3)))]
     fig, ax = PM.figure(legend_rows=2)
     for name, key, color, marker, filled, ls in series:
         y = [M[f"JNBand{key}{w}"] for w in words]
