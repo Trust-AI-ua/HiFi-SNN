@@ -11,7 +11,7 @@ Tree-to-Spike journal manuscript (Engineering Applications of Artificial Intelli
 Every number the manuscript reports is regenerated from the committed run records
 by [`scripts/make_numbers.py`](scripts/make_numbers.py), and each one is listed with its source
 file in [`results/tables/numbers_provenance.json`](results/tables/numbers_provenance.json).
-Every record behind the manuscript's numbers is in the annotated tag `eaai-submission-v2`.
+Every record behind the manuscript's numbers is in the annotated tag `eaai-submission-v4`.
 
 <p align="center">
   <img src="docs/img/tree-to-spike.png" alt="Tree-to-Spike: a cost-sensitive XGBoost teacher supplies split thresholds and feature importances to a fixed spike encoder and soft labels to a compact LIF student; at deployment only the encoder and the int8 student run, with an optional early exit." width="760">
@@ -211,7 +211,7 @@ exit, deployment measurement, the Part B items, derived tables, numbers and figu
 
 ## Pre-registered analyses
 
-The journal revision's additional analyses were registered before they ran:
+The additional analyses were registered before they ran:
 [`results/preregistration/`](results/preregistration) (E1/E2 on 2026-09-24; Part B on
 2026-09-28 with amendment 1). Their outputs are in [`results/journal_partB`](results/journal_partB),
 `results/DNN-TQ` and `results/encoder_ablation`.
